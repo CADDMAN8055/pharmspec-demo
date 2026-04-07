@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmSpec AI - Spectral Graph Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🔬</span>
+                <h1>PharmSpec AI</h1>
+            </div>
+            <p class="subtitle">Pharmaceutical Spectral Graph Analyzer & 2D Structure Predictor</p>
+        </header>
+        <main class="main-content">
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-card">
+                    <div class="upload-icon">📷</div>
+                    <h2>Upload Spectral Graph</h2>
+                    <p>Supported: MS, NMR (¹H, ¹³C), GC-MS, LC-MS/MS, XRD</p>
+                    <div class="upload-buttons">
+                        <label for="fileInput" class="btn btn-primary">📁 Choose File<input type="file" id="fileInput" accept="image/*" hidden></label>
+                        <button class="btn btn-secondary" id="cameraBtn">📷 Use Camera</button>
+                    </div>
+                    <div class="spectrum-types">
+                        <span class="badge">Mass Spec</span>
+                        <span class="badge">¹H NMR</span>
+                        <span class="badge">¹³C NMR</span>
+                        <span class="badge">GC-MS</span>
+                        <span class="badge">LC-MS/MS</span>
+                        <span class="badge">XRD</span>
+                    </div>
+                </div>
+            </section>
+            <section class="processing-section hidden" id="processingSection">
+                <div class="processing-card">
+                    <div class="spinner"></div>
+                    <h2>🔬 AI Analyzing Spectrum...</h2>
+                    <div class="processing-steps">
+                        <div class="step active" id="step1"><span class="step-icon">📷</span><span>Image Preprocessing</span></div>
+                        <div class="step" id="step2"><span class="step-icon">📊</span><span>Peak Detection</span></div>
+                        <div class="step" id="step3"><span class="step-icon">🧬</span><span>Structure Prediction</span></div>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                </div>
+            </section>
+            <section class="results-section hidden" id="resultsSection">
+                <div class="results-header">
+                    <h2>✅ Analysis Complete</h2>
+                    <div class="confidence-score"><span class="confidence-label">Confidence</span><span class="confidence-value" id="confidenceValue">96.7%</span></div>
+                </div>
+                <div class="results-grid">
+                    <div class="result-card"><h3>📷 Uploaded Spectrum</h3><div class="image-container"><img id="resultImage" src="" alt="Spectrum"></div></div>
+                    <div class="result-card"><h3>📊 Digitized Peaks</h3><div class="peaks-container" id="peaksContainer"></div></div>
+                    <div class="result-card structure-card"><h3>🧬 Predicted Structure</h3><div class="structure-container" id="structureContainer"></div></div>
+                    <div class="result-card">
+                        <h3>📋 Molecular Information</h3>
+                        <div class="molecule-info">
+                            <div class="info-row"><span class="info-label">Name:</span><span class="info-value" id="moleculeName">Aspirin</span></div>
+                            <div class="info-row"><span class="info-label">Formula:</span><span class="info-value" id="moleculeFormula">C₉H₈O₄</span></div>
+                            <div class="info-row"><span class="info-label">MW:</span><span class="info-value" id="moleculeWeight">180.16 g/mol</span></div>
+                            <div class="info-row"><span class="info-label">SMILES:</span><code class="smiles-code" id="smilesCode">CC(=O)Oc1ccccc1C(=O)O</code></div>
+                            <div class="info-row"><span class="info-label">IUPAC:</span><span class="info-value" id="iupacName">2-acetoxybenzoic acid</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="evidence-dashboard">
+                    <h3>📈 Evidence Source Analysis</h3>
+                    <table class="evidence-table">
+                        <thead><tr><th>Source</th><th>Status</th><th>Confidence</th><th>Notes</th></tr></thead>
+                        <tbody id="evidenceTableBody"></tbody>
+                    </table>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="newAnalysisBtn">🔄 New Analysis</button>
+                    <button class="btn btn-secondary" id="exportBtn">📥 Export Report</button>
+                </div>
+            </section>
+        </main>
+        <div class="modal hidden" id="cameraModal">
+            <div class="modal-content">
+                <div class="modal-header"><h3>📷 Take Photo</h3><button class="close-btn" id="closeCamera">&times;</button></div>
+                <div class="camera-container"><video id="cameraVideo" autoplay playsinline></video><canvas id="cameraCanvas" hidden></canvas></div>
+                <div class="camera-controls"><button class="btn btn-primary" id="captureBtn">📸 Capture</button></div>
+            </div>
+        </div>
+        <footer class="footer"><p>🔬 PharmSpec AI Demo | Built for Pharmaceutical Research</p></footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
